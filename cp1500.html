@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CP1500 띠부씰 스튜디오 (47×33mm × 8)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom subtle range slider styling */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    /* Crop zone hatch for print bleed warning */
+    .crop-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 68, 68, 0.14),
+        rgba(239, 68, 68, 0.14) 5px,
+        rgba(239, 68, 68, 0.04) 5px,
+        rgba(239, 68, 68, 0.04) 10px
+      );
+    }
+    /* Print stylesheet for exact 100x148mm postcard output */
+    @media print {
+      @page {
+        size: 100mm 148mm;
+        margin: 0;
+      }
+      html, body {
+        width: 100mm;
+        height: 148mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-only-sheet {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        width: 100mm;
+        height: 148mm;
+      }
+      #print-only-sheet img {
+        width: 100mm;
+        height: 148mm;
+        display: block;
+      }
+    }
+    #print-only-sheet {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">CP1500 띠부씰 스튜디오</h1>
+          <p class="text-xs text-slate-500">엽서 100×148 mm · 47×33 mm 가로 90° × 8장 · 300 dpi (1181×1748 px)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-clear-all" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          전체 비우기
+        </button>
+        <button id="btn-print" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          인쇄
+        </button>
+        <button id="btn-download-png" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          300dpi PNG 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Message Banner -->
+  <div id="toast-bar" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Left / Center: Postcard Preview & Guide Controls -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">엽서 미리보기 (100 × 148 mm)</h2>
+            <p class="text-xs text-slate-500">슬롯을 선택해 촬영·업로드하고, 드래그·핀치/줌으로 위치를 맞춰보세요.</p>
+          </div>
+          <span id="filled-count-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+            0 / 8 채워짐
+          </span>
+        </div>
+
+        <!-- Guide Toggles & Offset Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 mb-4 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="toggle-cut" type="button" data-active="true" class="guide-toggle px-2.5 py-1.5 rounded-lg font-medium border bg-slate-900 text-white border-slate-900 transition">
+              재단선
+            </button>
+            <button id="toggle-safe" type="button" data-active="true" class="guide-toggle px-2.5 py-1.5 rounded-lg font-medium border bg-blue-50 text-blue-700 border-blue-300 transition">
+              1.5mm 안전선
+            </button>
+            <button id="toggle-bleed" type="button" data-active="true" class="guide-toggle px-2.5 py-1.5 rounded-lg font-medium border bg-rose-50 text-rose-700 border-rose-300 transition">
+              3mm 잘림주의
+            </button>
+            <button id="toggle-calibration" type="button" data-active="false" class="guide-toggle px-2.5 py-1.5 rounded-lg font-medium border bg-white text-slate-500 border-slate-200 transition">
+              실측 눈금바
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="offset-x" class="text-slate-600 font-medium whitespace-nowrap">좌우 보정</label>
+            <input id="offset-x" type="range" min="-2" max="2" step="0.5" value="0" class="studio-slider w-24" />
+            <span id="offset-x-val" class="w-14 text-right font-mono font-semibold text-slate-800">0.0 mm</span>
+            <button id="btn-offset-reset" type="button" class="px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+              0
+            </button>
+          </div>
+        </div>
+
+        <!-- Postcard Frame (Exact 100 : 148 Aspect Ratio) -->
+        <div class="w-full flex justify-center">
+          <div id="postcard-stage" class="relative w-full max-w-[420px] aspect-[100/148] bg-white rounded-xl border border-slate-300 shadow-md overflow-hidden select-none">
+            <!-- Outer 3mm Bleed Warning Zone -->
+            <div id="layer-bleed" class="pointer-events-none absolute inset-0 z-20 transition-opacity">
+              <div class="absolute inset-x-0 top-0 h-[2.027%] crop-hatch border-b border-dashed border-rose-400/70"></div>
+              <div class="absolute inset-x-0 bottom-0 h-[2.027%] crop-hatch border-t border-dashed border-rose-400/70"></div>
+              <div class="absolute inset-y-0 left-0 w-[3%] crop-hatch border-r border-dashed border-rose-400/70"></div>
+              <div class="absolute inset-y-0 right-0 w-[3%] crop-hatch border-l border-dashed border-rose-400/70"></div>
+            </div>
+
+            <!-- 8 Slots Container (Offset applied to the 8-slot block) -->
+            <div id="slots-wrapper" class="relative w-full h-full z-10">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Calibration / Test-Sheet Bar Overlay (Preview Only) -->
+            <div id="layer-calibration" class="pointer-events-none hidden absolute inset-0 z-30">
+              <div class="absolute top-[6.2%] left-[5%] w-[40%] border-t-2 border-emerald-700/80 flex items-center justify-between text-[9px] font-mono text-emerald-800">
+                <span>|</span>
+                <span class="bg-white/90 px-1 rounded">40mm 실측바</span>
+                <span>|</span>
+              </div>
+              <div class="absolute top-[6.2%] right-[5%] h-[16.8%] border-r-2 border-emerald-700/80 flex flex-col items-end justify-between text-[9px] font-mono text-emerald-800 pr-1">
+                <span>—</span>
+                <span class="bg-white/90 px-1 rounded">25mm</span>
+                <span>—</span>
+              </div>
+            </div>
+
+            <!-- Cut Lines Layer -->
+            <div id="layer-cut" class="pointer-events-none absolute inset-0 z-30">
+              <!-- Center X = 50mm -->
+              <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-slate-900/70"></div>
+              <!-- Y = 8, 41, 74, 107, 140 mm -->
+              <div class="cut-y absolute inset-x-0 h-px bg-slate-900/60" style="top: 5.4054%;"></div>
+              <div class="cut-y absolute inset-x-0 h-px bg-slate-900/60" style="top: 27.7027%;"></div>
+              <div class="cut-y absolute inset-x-0 h-px bg-slate-900/60" style="top: 50.0000%;"></div>
+              <div class="cut-y absolute inset-x-0 h-px bg-slate-900/60" style="top: 72.2973%;"></div>
+              <div class="cut-y absolute inset-x-0 h-px bg-slate-900/60" style="top: 94.5946%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span>슬롯 좌표: 좌열 X 3~50mm · 우열 X 50~97mm · Y 8/41/74/107/140mm</span>
+          <span>출력 시 ‘여백 없음(Borderless)’ 권장</span>
+        </div>
+      </div>
+
+      <!-- 8-Slot Quick Strip (Mobile & Desktop) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-sm font-bold text-slate-900">슬롯 빠른 선택 (#1 ~ #8)</h3>
+          <span class="text-xs text-slate-500">#1은 고정 표지 잠금 지원</span>
+        </div>
+        <div id="slot-strip" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Right: Cover Gallery, Slot Capture, Framing & Natural Enhancement Controls -->
+    <aside class="lg:col-span-5 flex flex-col gap-4">
+      <!-- Built-in Cover Preset Gallery -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">표지 프리셋 갤러리</h2>
+            <p class="text-[11px] text-slate-500">문구를 입력하면 세로형 띠부씰 표지가 자동 생성됩니다.</p>
+          </div>
+          <label class="flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200">
+            <input id="toggle-lock-cover" type="checkbox" checked class="rounded accent-amber-600" />
+            고정 표지 잠금
+          </label>
+        </div>
+
+        <!-- Theme Cards -->
+        <div id="cover-preset-grid" class="grid grid-cols-4 gap-2 mb-3">
+          <button type="button" data-theme="neon" class="cover-theme-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 border-blue-600 bg-slate-950 text-white transition">
+            <canvas class="cover-thumb w-full aspect-[33/47] rounded-lg" width="99" height="141"></canvas>
+            <span class="text-[10px] font-semibold">네온 콘서트</span>
+          </button>
+          <button type="button" data-theme="y2k" class="cover-theme-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-slate-200 bg-pink-50 text-slate-800 transition">
+            <canvas class="cover-thumb w-full aspect-[33/47] rounded-lg" width="99" height="141"></canvas>
+            <span class="text-[10px] font-semibold">Y2K 파스텔</span>
+          </button>
+          <button type="button" data-theme="gold" class="cover-theme-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-slate-200 bg-amber-50 text-slate-800 transition">
+            <canvas class="cover-thumb w-full aspect-[33/47] rounded-lg" width="99" height="141"></canvas>
+            <span class="text-[10px] font-semibold">골드 불꽃</span>
+          </button>
+          <button type="button" data-theme="pastel" class="cover-theme-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-slate-200 bg-rose-50 text-slate-800 transition">
+            <canvas class="cover-thumb w-full aspect-[33/47] rounded-lg" width="99" height="141"></canvas>
+            <span class="text-[10px] font-semibold">파스텔 무대</span>
+          </button>
+        </div>
+
+        <!-- Custom Cover Text Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+          <div>
+            <label for="cover-school" class="block text-[11px] font-medium text-slate-600 mb-1">학교명</label>
+            <input id="cover-school" type="text" value="북인천중학교" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="cover-event" class="block text-[11px] font-medium text-slate-600 mb-1">행사명</label>
+            <input id="cover-event" type="text" value="한울림제" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="cover-date" class="block text-[11px] font-medium text-slate-600 mb-1">날짜 문구</label>
+          <input id="cover-date" type="text" value="2026. 12. 31." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-apply-cover-1" type="button" class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            #1 표지에 적용
+          </button>
+          <button id="btn-apply-cover-all" type="button" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold transition">
+            전체 슬롯에 적용
+          </button>
+        </div>
+        <div class="mt-2">
+          <label class="cursor-pointer w-full py-2 px-3 rounded-xl border border-dashed border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>내 표지 이미지 파일로 교체 (표지.webp / PNG)</span>
+            <input id="input-cover-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Capture & Framing Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span id="active-slot-badge" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">#1</span>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">선택 슬롯 촬영 · 배치</h2>
+          </div>
+          <button id="btn-clear-slot" type="button" class="text-xs font-medium text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition">
+            이 칸 비우기
+          </button>
+        </div>
+
+        <!-- Capture Buttons -->
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <!-- Native mobile camera input -->
+          <label class="cursor-pointer flex flex-col items-center justify-center gap-1 p-3 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 text-blue-800 transition text-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs font-semibold">카메라 촬영</span>
+            <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+
+          <!-- Live WebRTC modal camera -->
+          <button id="btn-live-camera" type="button" class="flex flex-col items-center justify-center gap-1 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition text-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="text-xs font-semibold">실시간 카메라</span>
+          </button>
+
+          <!-- File upload -->
+          <label class="cursor-pointer flex flex-col items-center justify-center gap-1 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition text-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span class="text-xs font-semibold">사진 업로드</span>
+            <input id="input-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Framing Controls -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">줌 / 확대</span>
+            <span id="zoom-val" class="text-xs font-mono font-semibold text-slate-800">1.00×</span>
+          </div>
+          <input id="slider-zoom" type="range" min="1" max="3" step="0.05" value="1" class="studio-slider w-full" />
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button id="btn-rotate-90" type="button" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              90° 회전
+            </button>
+            <button id="btn-fit-center" type="button" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              중앙 맞춤
+            </button>
+            <button id="btn-fit-contain" type="button" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              전체 보기
+            </button>
+            <button id="btn-copy-all" type="button" class="col-span-3 py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              전체 복제
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Natural Enhancement Icon Bar Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">자연 보정 아이콘 바</h2>
+              <p class="text-[11px] text-slate-500">과하지 않은 톤·노출·선명도 보정</p>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200">
+            <input id="toggle-apply-all" type="checkbox" class="rounded accent-blue-600" />
+            전체 슬롯 적용
+          </label>
+        </div>
+
+        <!-- Quick Enhancement Icons -->
+        <div class="grid grid-cols-4 gap-2 mb-4">
+          <button id="preset-natural" type="button" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-900 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M12 3a9 9 0 109 9" />
+            </svg>
+            <span class="text-[11px] font-semibold">자연 보정</span>
+          </button>
+
+          <button id="preset-bright" type="button" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span class="text-[11px] font-semibold">화사하게</span>
+          </button>
+
+          <button id="preset-warm" type="button" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+            </svg>
+            <span class="text-[11px] font-semibold">따뜻한 톤</span>
+          </button>
+
+          <button id="preset-reset" type="button" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="text-[11px] font-semibold">초기화</span>
+          </button>
+        </div>
+
+        <!-- Fine Sliders -->
+        <div class="space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span> 밝기
+              </span>
+              <span id="val-brightness" class="font-mono text-slate-600">100%</span>
+            </div>
+            <input id="adj-brightness" type="range" min="75" max="135" step="1" value="100" class="studio-slider w-full" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-slate-700"></span> 대비
+              </span>
+              <span id="val-contrast" class="font-mono text-slate-600">100%</span>
+            </div>
+            <input id="adj-contrast" type="range" min="80" max="135" step="1" value="100" class="studio-slider w-full" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-orange-400"></span> 따뜻함 / 색온도
+              </span>
+              <span id="val-warmth" class="font-mono text-slate-600">0</span>
+            </div>
+            <input id="adj-warmth" type="range" min="-30" max="30" step="1" value="0" class="studio-slider w-full" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span> 선명도 / 채도
+              </span>
+              <span id="val-clarity" class="font-mono text-slate-600">0</span>
+            </div>
+            <input id="adj-clarity" type="range" min="-20" max="40" step="1" value="0" class="studio-slider w-full" />
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Live WebRTC Camera Modal -->
+  <div id="camera-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modal-slot-label" class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">#1</span>
+          <h3 class="text-sm font-bold text-slate-900">실시간 카메라 촬영</h3>
+        </div>
+        <button id="btn-close-camera" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="relative bg-black aspect-[47/33] flex items-center justify-center overflow-hidden">
+        <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <!-- Safe guide overlay inside viewfinder -->
+        <div class="pointer-events-none absolute inset-[4.5%] border border-dashed border-sky-300/90 rounded-sm"></div>
+      </div>
+      <div class="p-4 flex items-center justify-between gap-3">
+        <button id="btn-switch-camera" type="button" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          전·후면 전환
+        </button>
+        <button id="btn-snap-photo" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">
+          촬영해서 넣기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-only 100x148mm Sheet -->
+  <div id="print-only-sheet">
+    <img id="print-sheet-img" alt="CP1500 인쇄 시트" />
+  </div>
+
+  <script>
+    /**
+     * CP1500 띠부씰 스튜디오
+     * 캔버스 규격: 100 x 148 mm (300 dpi -> 1181 x 1748 px)
+     * 슬롯 규격: 47 x 33 mm (가로 90° 회전), 2열 x 4행 = 8장
+     * 여백: 좌우 3 mm, 상하 8 mm, 열/행 간격 0 mm, 내부 안전선 1.5 mm
+     */
+    (function () {
+      const PAPER_W_MM = 100;
+      const PAPER_H_MM = 148;
+      const EXPORT_W_PX = 1181; // 100mm @ 300dpi
+      const EXPORT_H_PX = 1748; // 148mm @ 300dpi
+      const PX_PER_MM = EXPORT_W_PX / PAPER_W_MM;
+
+      const SLOT_W_MM = 47;
+      const SLOT_H_MM = 33;
+      const MARGIN_X_MM = 3;
+      const MARGIN_Y_MM = 8;
+      const SAFE_INSET_MM = 1.5;
+
+      // 8 slots layout coordinates (mm)
+      const SLOTS_META = [
+        { id: 0, label: '#1', col: 0, row: 0, x: 3,  y: 8 },
+        { id: 1, label: '#2', col: 1, row: 0, x: 50, y: 8 },
+        { id: 2, label: '#3', col: 0, row: 1, x: 3,  y: 41 },
+        { id: 3, label: '#4', col: 1, row: 1, x: 50, y: 41 },
+        { id: 4, label: '#5', col: 0, row: 2, x: 3,  y: 74 },
+        { id: 5, label: '#6', col: 1, row: 2, x: 50, y: 74 },
+        { id: 6, label: '#7', col: 0, row: 3, x: 3,  y: 107 },
+        { id: 7, label: '#8', col: 1, row: 3, x: 50, y: 107 }
+      ];
+
+      function createDefaultAdj() {
+        return { brightness: 100, contrast: 100, warmth: 0, clarity: 0 };
+      }
+
+      function createDefaultSlot() {
+        return {
+          src: null,
+          imgEl: null,
+          zoom: 1,
+          fitMode: 'cover', // 'cover' (꽉 채움) | 'contain' (잘림 없이 전체 보기)
+          panX: 0,     // normalized -0.5..0.5 relative to slot width
+          panY: 0,     // normalized -0.5..0.5 relative to slot height
+          rotation: 0, // 0, 90, 180, 270
+          adj: createDefaultAdj()
+        };
+      }
+
+      const state = {
+        activeSlot: 0,
+        offsetXMm: 0,
+        applyToAll: false,
+        lockSlot1Cover: true,
+        coverTheme: 'y2k',
+        customCoverUrl: null,
+        customCoverImg: null,
+        coverText: {
+          school: '북인천중학교',
+          event: '한울림제',
+          date: '2026. 12. 31.'
+        },
+        guides: { cut: true, safe: true, bleed: true, calibration: false },
+        slots: Array.from({ length: 8 }, createDefaultSlot)
+      };
+
+      // Attached Y2K cover image source (same-origin local file name fallback + canvas renderer)
+      const ATTACHED_COVER_SRC = '표지.webp';
+      const attachedCoverImg = new Image();
+      let attachedCoverReady = false;
+      attachedCoverImg.onload = () => {
+        attachedCoverReady = true;
+        refreshCoverThumbnails();
+        if (state.coverTheme === 'y2k' && !state.customCoverImg) {
+          applyCoverToSlots([0], { silent: true });
+        }
+      };
+      attachedCoverImg.src = ATTACHED_COVER_SRC;
+        contrast: document.getElementById('adj-contrast'),
+        warmth: document.getElementById('adj-warmth'),
+        clarity: document.getElementById('adj-clarity')
+      };
+      const adjVals = {
+        brightness: document.getElementById('val-brightness'),
+        contrast: document.getElementById('val-contrast'),
+        warmth: document.getElementById('val-warmth'),
+        clarity: document.getElementById('val-clarity')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const bar = document.getElementById('toast-bar');
+        const text = document.getElementById('toast-text');
+        text.textContent = msg;
+        bar.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => bar.classList.add('hidden'), 2400);
+      }
+
+      /**
+       * Render vertical 33x47 festival cover artwork on Canvas
+       * Note: Slots are 47x33mm landscape, so vertical cover art is drawn upright in a 330x470 buffer
+       * and rotated 90deg when placed into the slot (or placed directly if user prefers).
+       */
+      function renderVerticalCoverDataUrl(theme, texts) {
+        const c = document.createElement('canvas');
+        // Exact 33:47 vertical cover aspect ratio (300 dpi equivalent)
+        c.width = 520;
+        c.height = 741;
+        const ctx = c.getContext('2d');
+
+        const palettes = {
+          neon: {
+            bgTop: '#0b0f29',
+            bgBot: '#1d1038',
+            accent1: '#22d3ee',
+            accent2: '#f472b6',
+            titleColor: '#ffffff',
+            subColor: '#67e8f9',
+            stroke: '#0f172a'
+          },
+          y2k: {
+            bgTop: '#fde2f3',
+            bgBot: '#dbeafe',
+            accent1: '#a855f7',
+            accent2: '#fb7185',
+            titleColor: '#1e1b4b',
+            subColor: '#7e22ce',
+            stroke: '#ffffff'
+          },
+          gold: {
+            bgTop: '#451a03',
+            bgBot: '#9a3412',
+            accent1: '#fbbf24',
+            accent2: '#fef08a',
+            titleColor: '#fffbeb',
+            subColor: '#fde68a',
+            stroke: '#451a03'
+          },
+          pastel: {
+            bgTop: '#fff1f2',
+            bgBot: '#fef9c3',
+            accent1: '#f472b6',
+            accent2: '#60a5fa',
+            titleColor: '#1e293b',
+            subColor: '#be185d',
+            stroke: '#ffffff'
+          }
+        };
+        const p = palettes[theme] || palettes.neon;
+
+        const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+        grad.addColorStop(0, p.bgTop);
+        grad.addColorStop(1, p.bgBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Decorative spotlights / glow orbs
+        const orb1 = ctx.createRadialGradient(130, 140, 10, 130, 140, 220);
+        orb1.addColorStop(0, `${p.accent1}66`);
+        orb1.addColorStop(1, 'transparent');
+        ctx.fillStyle = orb1;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        const orb2 = ctx.createRadialGradient(395, 190, 10, 395, 190, 240);
+        orb2.addColorStop(0, `${p.accent2}66`);
+        orb2.addColorStop(1, 'transparent');
+        ctx.fillStyle = orb2;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Inner frame border (kept inside 1.5mm safe inset + CP1500 bleed)
+        const insetPx = Math.round((SAFE_INSET_MM / 33) * c.width);
+        ctx.strokeStyle = p.accent1;
+        ctx.lineWidth = 6;
+        ctx.strokeRect(insetPx + 18, insetPx + 24, c.width - (insetPx + 18) * 2, c.height - (insetPx + 24) * 2);
+
+        // Stage emblem
+        ctx.fillStyle = `${p.accent2}33`;
+        ctx.fillRect(114, 114, c.width - 228, 116);
+        ctx.strokeStyle = p.accent2;
+        ctx.lineWidth = 5;
+        ctx.strokeRect(114, 114, c.width - 228, 116);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const fitTextWidth = (text, maxW, startSize, weight, family) => {
+          let size = startSize;
+          ctx.font = `${weight} ${size}px ${family}`;
+          while (size > 18 && ctx.measureText(text).width > maxW) {
+            size -= 2;
+            ctx.font = `${weight} ${size}px ${family}`;
+          }
+          return size;
+        };
+
+        const textMaxW = c.width - (insetPx + 42) * 2;
+        const schoolStr = (texts.school || '북인천중학교').trim();
+        const eventStr = (texts.event || '한울림제').trim();
+        const dateStr = (texts.date || '2026. 12. 31.').trim();
+
+        // School name
+        const schoolSize = fitTextWidth(schoolStr, textMaxW, 38, 700, '"Noto Sans KR", sans-serif');
+        ctx.font = `700 ${schoolSize}px "Noto Sans KR", sans-serif`;
+        ctx.lineWidth = 9;
+        ctx.strokeStyle = p.stroke;
+        ctx.strokeText(schoolStr, c.width / 2, 315);
+        ctx.fillStyle = p.subColor;
+        ctx.fillText(schoolStr, c.width / 2, 315);
+
+        // Event name
+        const eventSize = fitTextWidth(eventStr, textMaxW, 72, 800, '"Noto Sans KR", sans-serif');
+        ctx.font = `800 ${eventSize}px "Noto Sans KR", sans-serif`;
+        ctx.lineWidth = 13;
+        ctx.strokeStyle = p.stroke;
+        ctx.strokeText(eventStr, c.width / 2, 428);
+        ctx.fillStyle = p.titleColor;
+        ctx.fillText(eventStr, c.width / 2, 428);
+
+        // Date
+        const dateSize = fitTextWidth(dateStr, textMaxW, 36, 700, '"Inter", "Noto Sans KR", sans-serif');
+        ctx.font = `700 ${dateSize}px "Inter", "Noto Sans KR", sans-serif`;
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = p.stroke;
+        ctx.strokeText(dateStr, c.width / 2, 568);
+        ctx.fillStyle = p.accent1;
+        ctx.fillText(dateStr, c.width / 2, 568);
+
+        return c.toDataURL('image/png');
+      }
+
+      function refreshCoverThumbnails() {
+        const btns = document.querySelectorAll('.cover-theme-btn');
+        btns.forEach((btn) => {
+          const theme = btn.dataset.theme;
+          const isSelected = state.coverTheme === theme;
+          btn.classList.toggle('border-blue-600', isSelected);
+          btn.classList.toggle('border-2', isSelected);
+          btn.classList.toggle('border-slate-200', !isSelected);
+          btn.classList.toggle('border', !isSelected);
+
+          const thumb = btn.querySelector('.cover-thumb');
+          if (thumb) {
+            const tctx = thumb.getContext('2d');
+            const drawThumbImg = (img) => {
+              tctx.clearRect(0, 0, thumb.width, thumb.height);
+              tctx.drawImage(img, 0, 0, thumb.width, thumb.height);
+            };
+            if (theme === 'y2k' && (state.customCoverImg || attachedCoverReady)) {
+              drawThumbImg(state.customCoverImg || attachedCoverImg);
+            } else {
+              const url = renderVerticalCoverDataUrl(theme, state.coverText);
+              const img = new Image();
+              img.onload = () => drawThumbImg(img);
+              img.src = url;
+            }
+          }
+        });
+      }
+
+      function applyCoverToSlots(targetIds, options = {}) {
+        const useAttached = state.coverTheme === 'y2k' && (state.customCoverImg || attachedCoverReady);
+        const applyImg = (img, srcUrl) => {
+          targetIds.forEach((id) => {
+            if (id !== 0 && state.lockSlot1Cover && targetIds.length === 8) return;
+            const slot = state.slots[id];
+            slot.src = srcUrl;
+            slot.imgEl = img;
+            slot.zoom = 1;
+            slot.fitMode = 'contain';
+            slot.panX = 0;
+            slot.panY = 0;
+            // Rotate 90deg so vertical cover sits upright inside horizontal 47x33 slot without clipping
+            slot.rotation = 90;
+          });
+          renderAll();
+          if (!options.silent) {
+            showToast(targetIds.length === 1 ? '#1 표지에 선택한 표지가 반영되었습니다.' : '전체 슬롯에 표지가 적용되었습니다.');
+          }
+        };
+
+        if (useAttached) {
+          const activeImg = state.customCoverImg || attachedCoverImg;
+          applyImg(activeImg, state.customCoverUrl || ATTACHED_COVER_SRC);
+          return;
+        }
+
+        const url = renderVerticalCoverDataUrl(state.coverTheme, state.coverText);
+        const img = new Image();
+        img.onload = () => applyImg(img, url);
+        img.src = url;
+      }
+
+      function buildFilterCss(adj) {
+        const sat = 100 + adj.clarity * 0.9;
+        const contrast = adj.contrast + Math.max(0, adj.clarity) * 0.25;
+        const sepia = adj.warmth > 0 ? Math.min(35, adj.warmth * 0.85) : 0;
+        const hue = adj.warmth < 0 ? adj.warmth * 0.6 : -Math.max(0, adj.warmth) * 0.15;
+        return `brightness(${adj.brightness}%) contrast(${contrast}%) saturate(${sat}%) sepia(${sepia}%) hue-rotate(${hue}deg)`;
+      }
+
+      function initStageSlots() {
+        slotsWrapper.innerHTML = '';
+        slotStrip.innerHTML = '';
+
+        SLOTS_META.forEach((meta) => {
+          // Stage slot
+          const el = document.createElement('div');
+          el.className = 'slot-box absolute overflow-hidden cursor-grab active:cursor-grabbing bg-slate-100/90 transition-shadow';
+          el.dataset.slot = meta.id;
+          el.style.left = `${meta.x}%`;
+          el.style.top = `${(meta.y / PAPER_H_MM) * 100}%`;
+          el.style.width = `${SLOT_W_MM}%`;
+          el.style.height = `${(SLOT_H_MM / PAPER_H_MM) * 100}%`;
+
+          el.innerHTML = `
+            <img class="slot-img hidden w-full h-full object-cover pointer-events-none select-none" alt="슬롯 ${meta.label}" />
+            <div class="slot-empty absolute inset-0 flex flex-col items-center justify-center text-slate-400 pointer-events-none">
+              <span class="text-xs font-bold text-slate-500">${meta.label}</span>
+              <span class="text-[10px]">촬영·업로드</span>
+            </div>
+            <div class="slot-safe pointer-events-none absolute border border-dashed border-sky-500/80" style="inset: ${(SAFE_INSET_MM / SLOT_H_MM) * 100}% ${(SAFE_INSET_MM / SLOT_W_MM) * 100}%;"></div>
+            <span class="slot-tag pointer-events-none absolute top-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/65 text-white text-[10px] font-bold leading-none">${meta.label}</span>
+          `;
+
+          attachSlotGestures(el, meta.id);
+          slotsWrapper.appendChild(el);
+
+          // Quick strip button
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.slot = meta.id;
+          btn.className = 'strip-btn relative aspect-[47/33] rounded-lg border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center text-xs font-bold text-slate-600 transition';
+          btn.innerHTML = `
+            <img class="strip-img hidden w-full h-full object-cover" alt="${meta.label}" />
+            <span class="strip-label relative z-10">${meta.label}</span>
+          `;
+          btn.addEventListener('click', () => selectSlot(meta.id));
+          slotStrip.appendChild(btn);
+        });
+      }
+
+      function attachSlotGestures(el, slotId) {
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let startPanX = 0;
+        let startPanY = 0;
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1;
+
+        const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+        el.addEventListener('pointerdown', (e) => {
+          selectSlot(slotId);
+          const slot = state.slots[slotId];
+          if (!slot.imgEl) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startPanX = slot.panX;
+          startPanY = slot.panY;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const slot = state.slots[slotId];
+          if (!slot.imgEl) return;
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - startX) / Math.max(1, rect.width);
+          const dy = (e.clientY - startY) / Math.max(1, rect.height);
+          const maxPan = Math.max(0.15, (slot.zoom - 1) * 0.55 + 0.15);
+          slot.panX = Math.max(-maxPan, Math.min(maxPan, startPanX + dx));
+          slot.panY = Math.max(-maxPan, Math.min(maxPan, startPanY + dy));
+          renderSlot(slotId);
+        });
+
+        const endDrag = () => { isDragging = false; };
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+
+        el.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            selectSlot(slotId);
+            const slot = state.slots[slotId];
+            pinchStartDist = getDist(e.touches[0], e.touches[1]);
+            pinchStartZoom = slot.zoom;
+          }
+        }, { passive: true });
+
+        el.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            const slot = state.slots[slotId];
+            const dist = getDist(e.touches[0], e.touches[1]);
+            slot.zoom = Math.max(1, Math.min(3, pinchStartZoom * (dist / pinchStartDist)));
+            if (state.activeSlot === slotId) {
+              zoomSlider.value = slot.zoom.toFixed(2);
+              zoomVal.textContent = `${slot.zoom.toFixed(2)}×`;
+            }
+            renderSlot(slotId);
+          }
+        }, { passive: false });
+
+        el.addEventListener('wheel', (e) => {
+          const slot = state.slots[slotId];
+          if (!slot.imgEl) return;
+          e.preventDefault();
+          selectSlot(slotId);
+          const delta = e.deltaY < 0 ? 0.08 : -0.08;
+          slot.zoom = Math.max(1, Math.min(3, slot.zoom + delta));
+          zoomSlider.value = slot.zoom.toFixed(2);
+          zoomVal.textContent = `${slot.zoom.toFixed(2)}×`;
+          renderSlot(slotId);
+        }, { passive: false });
+      }
+
+      function renderSlot(slotId) {
+        const slot = state.slots[slotId];
+        const el = slotsWrapper.querySelector(`.slot-box[data-slot="${slotId}"]`);
+        const img = el.querySelector('.slot-img');
+        const empty = el.querySelector('.slot-empty');
+        const safe = el.querySelector('.slot-safe');
+
+        const stripBtn = slotStrip.querySelector(`.strip-btn[data-slot="${slotId}"]`);
+        const stripImg = stripBtn.querySelector('.strip-img');
+        const stripLabel = stripBtn.querySelector('.strip-label');
+
+        const isActive = state.activeSlot === slotId;
+        el.style.outline = isActive ? '2.5px solid #2563eb' : 'none';
+        el.style.outlineOffset = isActive ? '-2px' : '0px';
+        safe.style.display = state.guides.safe ? 'block' : 'none';
+
+        stripBtn.classList.toggle('ring-2', isActive);
+        stripBtn.classList.toggle('ring-blue-600', isActive);
+        stripBtn.classList.toggle('border-blue-600', isActive);
+
+        if (slot.src) {
+          img.src = slot.src;
+          img.classList.remove('hidden');
+          empty.classList.add('hidden');
+          img.style.filter = buildFilterCss(slot.adj);
+          img.classList.toggle('object-cover', slot.fitMode !== 'contain');
+          img.classList.toggle('object-contain', slot.fitMode === 'contain');
+          const tx = slot.panX * 100;
+          const ty = slot.panY * 100;
+          const rot = slot.rotation % 360;
+          // Exact ratio compensation for 33:47 vertical cover rotated 90/270 deg inside 47:33 slot
+          const coverAspect = 33 / 47;
+          const slotAspect = SLOT_W_MM / SLOT_H_MM;
+          const rotScale = (slot.fitMode === 'contain' && (rot === 90 || rot === 270))
+            ? Math.min(1, coverAspect / slotAspect)
+            : 1;
+          img.style.transform = `translate(${tx}%, ${ty}%) rotate(${slot.rotation}deg) scale(${slot.zoom * rotScale})`;
+
+          stripImg.src = slot.src;
+          stripImg.classList.remove('hidden');
+          stripImg.style.filter = buildFilterCss(slot.adj);
+          stripImg.style.transform = `translate(${tx}%, ${ty}%) rotate(${slot.rotation}deg) scale(${slot.zoom * rotScale})`;
+          stripLabel.className = 'strip-label relative z-10 px-1 py-0.5 rounded bg-slate-900/65 text-white text-[10px]';
+        } else {
+          img.classList.add('hidden');
+          empty.classList.remove('hidden');
+          stripImg.classList.add('hidden');
+          stripLabel.className = 'strip-label relative z-10 text-xs font-bold text-slate-600';
+        }
+      }
+
+      function renderAll() {
+        // Offset X (mm -> %)
+        slotsWrapper.style.transform = `translateX(${state.offsetXMm}%)`;
+        document.getElementById('layer-cut').style.display = state.guides.cut ? 'block' : 'none';
+        document.getElementById('layer-bleed').style.display = state.guides.bleed ? 'block' : 'none';
+        document.getElementById('layer-calibration').classList.toggle('hidden', !state.guides.calibration);
+
+        let filled = 0;
+        for (let i = 0; i < 8; i++) {
+          if (state.slots[i].src) filled++;
+          renderSlot(i);
+        }
+        filledCountBadge.textContent = `${filled} / 8 채워짐`;
+        syncInspector();
+      }
+
+      function syncInspector() {
+        const slot = state.slots[state.activeSlot];
+        activeSlotBadge.textContent = SLOTS_META[state.activeSlot].label;
+        zoomSlider.value = slot.zoom.toFixed(2);
+        zoomVal.textContent = `${slot.zoom.toFixed(2)}×`;
+
+        adjInputs.brightness.value = slot.adj.brightness;
+        adjVals.brightness.textContent = `${slot.adj.brightness}%`;
+
+        adjInputs.contrast.value = slot.adj.contrast;
+        adjVals.contrast.textContent = `${slot.adj.contrast}%`;
+
+        adjInputs.warmth.value = slot.adj.warmth;
+        adjVals.warmth.textContent = slot.adj.warmth > 0 ? `+${slot.adj.warmth}` : `${slot.adj.warmth}`;
+
+        adjInputs.clarity.value = slot.adj.clarity;
+        adjVals.clarity.textContent = slot.adj.clarity > 0 ? `+${slot.adj.clarity}` : `${slot.adj.clarity}`;
+      }
+
+      function selectSlot(id) {
+        state.activeSlot = id;
+        renderAll();
+      }
+
+      function applyAdjToTargets(mutator) {
+        if (state.applyToAll) {
+          state.slots.forEach((s) => mutator(s.adj));
+        } else {
+          mutator(state.slots[state.activeSlot].adj);
+        }
+        renderAll();
+      }
+
+      function loadImageIntoSlot(slotId, dataUrl) {
+        if (slotId === 0 && state.lockSlot1Cover) {
+          showToast('#1 고정 표지 잠금이 켜져 있습니다. #2~#8에 넣거나 잠금을 해제해 주세요.');
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const slot = state.slots[slotId];
+          slot.src = dataUrl;
+          slot.imgEl = img;
+          slot.zoom = 1;
+          slot.fitMode = 'cover';
+          slot.panX = 0;
+          slot.panY = 0;
+          // 세로 사진을 꽉 채울 때만 90° 회전; 전체 보기 시에는 원본 방향 유지
+          slot.rotation = 0;
+          renderAll();
+          showToast(`${SLOTS_META[slotId].label} 슬롯에 사진이 들어갔습니다.`);
+        };
+        img.onerror = () => showToast('이미지를 불러오지 못했습니다.');
+        img.src = dataUrl;
+      }
+
+      function readFileAsDataUrl(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => loadImageIntoSlot(state.activeSlot, ev.target.result);
+        reader.readAsDataURL(file);
+      }
+
+      // File & Native Camera inputs
+      document.getElementById('input-camera').addEventListener('change', (e) => {
+        readFileAsDataUrl(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('input-file').addEventListener('change', (e) => {
+        readFileAsDataUrl(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      // WebRTC Live Camera Modal
+      let cameraStream = null;
+      let facingMode = 'environment';
+      const cameraModal = document.getElementById('camera-modal');
+      const cameraVideo = document.getElementById('camera-video');
+
+      async function startCamera() {
+        stopCamera();
+        document.getElementById('modal-slot-label').textContent = SLOTS_META[state.activeSlot].label;
+        cameraModal.classList.remove('hidden');
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+            audio: false
+          });
+          cameraVideo.srcObject = cameraStream;
+        } catch (err) {
+          showToast('실시간 카메라를 열 수 없습니다. 기본 카메라 촬영을 이용해 주세요.');
+          cameraModal.classList.add('hidden');
+        }
+      }
+
+      function stopCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => t.stop());
+          cameraStream = null;
+        }
+        cameraVideo.srcObject = null;
+      }
+
+      document.getElementById('btn-live-camera').addEventListener('click', startCamera);
+      document.getElementById('btn-close-camera').addEventListener('click', () => {
+        stopCamera();
+        cameraModal.classList.add('hidden');
+      });
+      document.getElementById('btn-switch-camera').addEventListener('click', () => {
+        facingMode = facingMode === 'environment' ? 'user' : 'environment';
+        startCamera();
+      });
+      document.getElementById('btn-snap-photo').addEventListener('click', () => {
+        if (!cameraVideo.videoWidth) return;
+        const snapCanvas = document.createElement('canvas');
+        snapCanvas.width = cameraVideo.videoWidth;
+        snapCanvas.height = cameraVideo.videoHeight;
+        const ctx = snapCanvas.getContext('2d');
+        ctx.drawImage(cameraVideo, 0, 0);
+        const dataUrl = snapCanvas.toDataURL('image/jpeg', 0.94);
+        stopCamera();
+        cameraModal.classList.add('hidden');
+        loadImageIntoSlot(state.activeSlot, dataUrl);
+      });
+
+      // Framing buttons
+      zoomSlider.addEventListener('input', (e) => {
+        state.slots[state.activeSlot].zoom = parseFloat(e.target.value);
+        zoomVal.textContent = `${state.slots[state.activeSlot].zoom.toFixed(2)}×`;
+        renderSlot(state.activeSlot);
+      });
+
+      document.getElementById('btn-rotate-90').addEventListener('click', () => {
+        const slot = state.slots[state.activeSlot];
+        if (!slot.src) return;
+        slot.rotation = (slot.rotation + 90) % 360;
+        renderSlot(state.activeSlot);
+      });
+
+      document.getElementById('btn-fit-center').addEventListener('click', () => {
+        const slot = state.slots[state.activeSlot];
+        slot.zoom = 1;
+        slot.fitMode = 'cover';
+        slot.panX = 0;
+        slot.panY = 0;
+        renderAll();
+      });
+
+      document.getElementById('btn-fit-contain').addEventListener('click', () => {
+        const slot = state.slots[state.activeSlot];
+        if (!slot.src) return;
+        slot.fitMode = slot.fitMode === 'contain' ? 'cover' : 'contain';
+        slot.zoom = 1;
+        slot.panX = 0;
+        slot.panY = 0;
+        renderAll();
+        showToast(slot.fitMode === 'contain' ? '잘림 없이 전체 보기(여백 포함)로 맞췄습니다.' : '슬롯 꽉 채우기로 전환했습니다.');
+      });
+
+      document.getElementById('btn-copy-all').addEventListener('click', () => {
+        const srcSlot = state.slots[state.activeSlot];
+        if (!srcSlot.src) {
+          showToast('먼저 사진이 들어간 슬롯을 선택해 주세요.');
+          return;
+        }
+        state.slots.forEach((s, idx) => {
+          if (idx === state.activeSlot) return;
+          s.src = srcSlot.src;
+          s.imgEl = srcSlot.imgEl;
+          s.zoom = srcSlot.zoom;
+          s.panX = srcSlot.panX;
+          s.panY = srcSlot.panY;
+          s.rotation = srcSlot.rotation;
+          s.adj = { ...srcSlot.adj };
+        });
+        renderAll();
+        showToast('선택한 사진과 보정을 8개 슬롯에 복제했습니다.');
+      });
+
+      document.getElementById('btn-clear-slot').addEventListener('click', () => {
+        state.slots[state.activeSlot] = createDefaultSlot();
+        renderAll();
+      });
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        const keepSlot1 = state.lockSlot1Cover ? state.slots[0] : createDefaultSlot();
+        state.slots = Array.from({ length: 8 }, createDefaultSlot);
+        if (state.lockSlot1Cover && keepSlot1.src) {
+          state.slots[0] = keepSlot1;
+        }
+        renderAll();
+        showToast(state.lockSlot1Cover ? '고정 표지(#1)를 제외하고 비웠습니다.' : '모든 슬롯을 비웠습니다.');
+      });
+
+      // Cover gallery events
+      document.querySelectorAll('.cover-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.coverTheme = btn.dataset.theme;
+          refreshCoverThumbnails();
+          applyCoverToSlots([0]);
+        });
+      });
+
+      document.getElementById('input-cover-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.customCoverUrl = ev.target.result;
+            state.customCoverImg = img;
+            state.coverTheme = 'y2k';
+            refreshCoverThumbnails();
+            applyCoverToSlots([0]);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      });
+
+      lockCoverCheckbox.addEventListener('change', (e) => {
+        state.lockSlot1Cover = e.target.checked;
+        showToast(state.lockSlot1Cover ? '#1 고정 표지 잠금이 활성화되었습니다.' : '#1 슬롯 잠금이 해제되었습니다.');
+      });
+
+      document.getElementById('btn-apply-cover-1').addEventListener('click', () => applyCoverToSlots([0]));
+      document.getElementById('btn-apply-cover-all').addEventListener('click', () => {
+        const prevLock = state.lockSlot1Cover;
+        state.lockSlot1Cover = false;
+        applyCoverToSlots([0, 1, 2, 3, 4, 5, 6, 7]);
+        state.lockSlot1Cover = prevLock;
+      });
+
+      // Enhancement presets & sliders
+      applyAllCheckbox.addEventListener('change', (e) => {
+        state.applyToAll = e.target.checked;
+      });
+
+      document.getElementById('preset-natural').addEventListener('click', () => {
+        applyAdjToTargets((adj) => {
+          adj.brightness = 106;
+          adj.contrast = 105;
+          adj.warmth = 6;
+          adj.clarity = 12;
+        });
+        showToast('자연 보정 프리셋을 적용했습니다.');
+      });
+
+      document.getElementById('preset-bright').addEventListener('click', () => {
+        applyAdjToTargets((adj) => {
+          adj.brightness = 114;
+          adj.contrast = 103;
+          adj.warmth = 3;
+          adj.clarity = 8;
+        });
+        showToast('화사하게 프리셋을 적용했습니다.');
+      });
+
+      document.getElementById('preset-warm').addEventListener('click', () => {
+        applyAdjToTargets((adj) => {
+          adj.brightness = 103;
+          adj.contrast = 104;
+          adj.warmth = 18;
+          adj.clarity = 6;
+        });
+        showToast('따뜻한 톤 프리셋을 적용했습니다.');
+      });
+
+      document.getElementById('preset-reset').addEventListener('click', () => {
+        applyAdjToTargets((adj) => {
+          Object.assign(adj, createDefaultAdj());
+        });
+        showToast('보정을 초기화했습니다.');
+      });
+
+      Object.keys(adjInputs).forEach((key) => {
+        adjInputs[key].addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          applyAdjToTargets((adj) => { adj[key] = val; });
+        });
+      });
+
+      // Guides & Offset
+      const toggleCut = document.getElementById('toggle-cut');
+      const toggleSafe = document.getElementById('toggle-safe');
+      const toggleBleed = document.getElementById('toggle-bleed');
+      const toggleCalibration = document.getElementById('toggle-calibration');
+
+      function bindGuideToggle(btn, key, activeClasses) {
+        btn.addEventListener('click', () => {
+          state.guides[key] = !state.guides[key];
+          const on = state.guides[key];
+          btn.className = `guide-toggle px-2.5 py-1.5 rounded-lg font-medium border transition ${
+            on ? activeClasses : 'bg-white text-slate-500 border-slate-200'
+          }`;
+          renderAll();
+        });
+      }
+      bindGuideToggle(toggleCut, 'cut', 'bg-slate-900 text-white border-slate-900');
+      bindGuideToggle(toggleSafe, 'safe', 'bg-blue-50 text-blue-700 border-blue-300');
+      bindGuideToggle(toggleBleed, 'bleed', 'bg-rose-50 text-rose-700 border-rose-300');
+      bindGuideToggle(toggleCalibration, 'calibration', 'bg-emerald-50 text-emerald-800 border-emerald-300');
+      offsetSlider.addEventListener('input', (e) => {
+        state.offsetXMm = parseFloat(e.target.value);
+        offsetVal.textContent = `${state.offsetXMm >= 0 ? '+' : ''}${state.offsetXMm.toFixed(1)} mm`;
+        renderAll();
+      });
+      document.getElementById('btn-offset-reset').addEventListener('click', () => {
+        state.offsetXMm = 0;
+        offsetSlider.value = 0;
+        offsetVal.textContent = '0.0 mm';
+        renderAll();
+      });
+
+      // 300 DPI Export Canvas (1181 x 1748 px)
+      function renderExportCanvas(includeGuides = false) {
+        const canvas = document.createElement('canvas');
+        canvas.width = EXPORT_W_PX;
+        canvas.height = EXPORT_H_PX;
+        const ctx = canvas.getContext('2d');
+
+        // White postcard background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, EXPORT_W_PX, EXPORT_H_PX);
+
+        const offsetPx = state.offsetXMm * PX_PER_MM;
+
+        SLOTS_META.forEach((meta) => {
+          const slot = state.slots[meta.id];
+          const sx = meta.x * PX_PER_MM + offsetPx;
+          const sy = meta.y * PX_PER_MM;
+          const sw = SLOT_W_MM * PX_PER_MM;
+          const sh = SLOT_H_MM * PX_PER_MM;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(sx, sy, sw, sh);
+          ctx.clip();
+
+          if (slot.imgEl) {
+            ctx.filter = buildFilterCss(slot.adj);
+            const cx = sx + sw / 2 + slot.panX * sw;
+            const cy = sy + sh / 2 + slot.panY * sh;
+            ctx.translate(cx, cy);
+            ctx.rotate((slot.rotation * Math.PI) / 180);
+
+            const rot = slot.rotation % 180;
+            const imgW = rot === 90 ? slot.imgEl.naturalHeight : slot.imgEl.naturalWidth;
+            const imgH = rot === 90 ? slot.imgEl.naturalWidth : slot.imgEl.naturalHeight;
+            const baseScale = slot.fitMode === 'contain'
+              ? Math.min(sw / imgW, sh / imgH)
+              : Math.max(sw / imgW, sh / imgH);
+            const coverScale = baseScale * slot.zoom;
+
+            const drawW = slot.imgEl.naturalWidth * coverScale;
+            const drawH = slot.imgEl.naturalHeight * coverScale;
+            ctx.drawImage(slot.imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+          } else {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(sx, sy, sw, sh);
+          }
+          ctx.restore();
+
+          if (includeGuides && state.guides.safe) {
+            ctx.save();
+            const inset = SAFE_INSET_MM * PX_PER_MM;
+            ctx.strokeStyle = 'rgba(2, 132, 199, 0.7)';
+            ctx.setLineDash([8, 6]);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(sx + inset, sy + inset, sw - inset * 2, sh - inset * 2);
+            ctx.restore();
+          }
+        });
+
+        if (includeGuides && state.guides.cut) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+          ctx.lineWidth = 2;
+          // X = 50mm
+          ctx.beginPath();
+          ctx.moveTo(50 * PX_PER_MM, 0);
+          ctx.lineTo(50 * PX_PER_MM, EXPORT_H_PX);
+          ctx.stroke();
+          // Y = 8, 41, 74, 107, 140mm
+          [8, 41, 74, 107, 140].forEach((yMm) => {
+            const yPx = yMm * PX_PER_MM;
+            ctx.beginPath();
+            ctx.moveTo(0, yPx);
+            ctx.lineTo(EXPORT_W_PX, yPx);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        return canvas;
+      }
+
+      document.getElementById('btn-download-png').addEventListener('click', () => {
+        try {
+          const canvas = renderExportCanvas(false);
+          const link = document.createElement('a');
+          link.download = 'cp1500_47x33_8up_300dpi.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('300dpi PNG (1181×1748 px) 저장을 시작했습니다.');
+        } catch (err) {
+          showToast('PNG 내보내기 중 오류가 발생했습니다.');
+        }
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        const canvas = renderExportCanvas(false);
+        document.getElementById('print-sheet-img').src = canvas.toDataURL('image/png');
+        window.print();
+      });
+
+      // Initialize
+      initStageSlots();
+      refreshCoverThumbnails();
+      applyCoverToSlots([0], { silent: true });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
